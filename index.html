@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Note For You</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:radial-gradient(circle at top,#2b001f,#000);
+      color:#fff;
+      overflow:hidden;
+    }
+    .container{width:360px;max-width:92vw;text-align:center}/* --- Loader --- */
+.loader{
+  background:rgba(255,255,255,0.06);
+  border-radius:20px;
+  padding:24px;
+  box-shadow:0 0 40px rgba(255,0,150,.25);
+  animation:fadeIn .8s ease forwards;
+}
+.title{font-size:14px;opacity:.85;margin-bottom:14px}
+.percent{font-size:28px;font-weight:700;margin:10px 0}
+.bar{
+  width:100%;height:14px;border-radius:20px;
+  background:rgba(255,255,255,.15);overflow:hidden
+}
+.fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#ff4fd8,#ff2f92);
+  border-radius:20px;
+  transition:width .25s ease
+}
+.warning{
+  margin-top:12px;font-size:11px;color:#ff7abf;opacity:0
+}
+
+/* --- Card --- */
+.card-wrap{display:none;animation:fadeIn 1s ease forwards}
+.note-title{font-family:cursive;font-size:22px;margin-bottom:14px}
+.card{
+  background:linear-gradient(135deg,#ffd6e8,#ffc2dc);
+  border-radius:14px;padding:18px;color:#b3005e;
+  box-shadow:0 20px 50px rgba(255,0,120,.35);
+  cursor:pointer;position:relative
+}
+.heart{
+  font-size:40px;animation:pulse 1.4s infinite
+}
+.tap{font-size:12px;margin-top:6px;opacity:.8}
+.ribbon{
+  position:absolute;top:-10px;right:20px;
+  width:30px;height:40px;background:#ff4f9a
+}
+.ribbon:after{
+  content:'';position:absolute;bottom:-10px;left:0;
+  width:0;height:0;border-left:15px solid transparent;
+  border-right:15px solid transparent;border-top:10px solid #ff4f9a
+}
+
+/* --- Open message --- */
+.message{display:none;animation:fadeIn .8s ease forwards}
+.message p{font-size:16px;line-height:1.6}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+  </style>
+</head>
+<body>
+  <div class="container"><div class="loader" id="loader">
+  <div class="title">Measuring your cuteness...</div>
+  <div class="bar"><div class="fill" id="fill"></div></div>
+  <div class="percent" id="percent">0%</div>
+  <div class="warning" id="warn">⚠ WARNING: TOO CUTE TO HANDLE</div>
+</div>
+
+<div class="card-wrap" id="cardWrap">
+  <div class="note-title">A little note for you</div>
+  <div class="card" id="card">
+    <div class="ribbon"></div>
+    <div class="heart">💗</div>
+    <div class="tap">Tap to open</div>
+  </div>
+</div>
+
+<div class="message" id="message">
+  <p>
+    Just a reminder that you are incredibly special 💕<br/>
+    Never forget how amazing you are.
+  </p>
+</div>
+
+  </div>  <script>
+    const fill = document.getElementById('fill');
+    const percent = document.getElementById('percent');
+    const warn = document.getElementById('warn');
+    const loader = document.getElementById('loader');
+    const cardWrap = document.getElementById('cardWrap');
+    const card = document.getElementById('card');
+    const message = document.getElementById('message');
+
+    let p = 0;
+    const timer = setInterval(()=>{
+      p++;
+      fill.style.width = Math.min(p,120) + '%';
+      percent.textContent = p + '%';
+      if(p >= 100) warn.style.opacity = 1;
+      if(p >= 120){
+        clearInterval(timer);
+        setTimeout(()=>{
+          loader.style.display='none';
+          cardWrap.style.display='block';
+        },600);
+      }
+    },40);
+
+    card.addEventListener('click',()=>{
+      cardWrap.style.display='none';
+      message.style.display='block';
+    });
+  </script></body>
+</html>
